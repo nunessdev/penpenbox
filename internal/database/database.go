@@ -68,6 +68,22 @@ func AddGame(db *sql.DB, game models.Game) error {
 	return nil
 }
 
+func AddGames(tx *sql.Tx, game models.Game) error {
+	query := `INSERT INTO games (AppID, Title, Playtime, Platform)
+              VALUES (?, ?, ?, ?)
+              ON CONFLICT(AppID, Platform)
+              DO UPDATE SET
+                  Title = excluded.Title,
+                  Playtime = excluded.Playtime`
+
+	_, err := tx.Exec(query, game.AppID, game.Title, game.Playtime, game.Platform)
+	if err != nil {
+		return fmt.Errorf("insert game: %w", err)
+	}
+
+	return nil
+}
+
 func DeleteGame(db *sql.DB, appid int, platform string) error {
 	res, err := db.Exec(`DELETE FROM games WHERE AppID = ? AND Platform = ?`, appid, platform)
 	if err != nil {

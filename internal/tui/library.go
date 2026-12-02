@@ -47,10 +47,20 @@ func syncCmd(db *sql.DB) tea.Cmd {
 			return gamesSyncedMsg{err: err}
 		}
 
+		tx, err := db.Begin()
+		if err != nil {
+			return gamesSyncedMsg{err: fmt.Errorf("begin transaction: %w", err)}
+		}
+		defer tx.Rollback()
+
 		for _, g := range games {
-			if err := database.AddGame(db, g); err != nil {
+			if err := database.AddGames(tx, g); err != nil {
 				return gamesSyncedMsg{err: err}
 			}
+		}
+
+		if err := tx.Commit(); err != nil {
+			return gamesSyncedMsg{err: fmt.Errorf("commit transaction: %w", err)}
 		}
 
 		return gamesSyncedMsg{count: len(games)}
