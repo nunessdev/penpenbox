@@ -6,12 +6,21 @@ A Linux-focused game library manager for your terminal!
 
 ![Library screen](assets/library.png)
 
+## Motivation
+There are plenty of launchers and gaming storefronts across PC and consoles, but no simple tool lets you organize your entire game library in one place, let alone from your terminal. I kept jumping between several stores just to find what I wanted to play, so I built penpenbox to put my whole library in one spot I could reach with a single command.
+
 ## Features
 - Sync your games from different platforms (currently only Steam).
 - Manually add games from other platforms or physical editions.
 - Your data stays on your machine, in a local SQLite database.
 
 ## Installation
+
+### Using the Go toolchain
+
+```bash
+go install github.com/nunessdev/penpenbox@latest
+```
 
 ### From release
 
