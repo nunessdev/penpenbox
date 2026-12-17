@@ -6,32 +6,26 @@ A Linux-focused game library manager for your terminal!
 
 ![Library screen](assets/library.png)
 
+## Motivation
+There are plenty of launchers and gaming storefronts across PC and consoles, but no simple tool lets you organize your entire game library in one place, let alone from your terminal. I kept jumping between several stores just to find what I wanted to play, so I built penpenbox to put my whole library in one spot I could reach with a single command.
+
 ## Features
 - Sync your games from different platforms (currently only Steam).
 - Manually add games from other platforms or physical editions.
 - Your data stays on your machine, in a local SQLite database.
 
-## Installation
+## Quick Start
 
-### From release
-
-Head over to the [releases](https://github.com/nunessdev/penpenbox/releases) page and download the package for your architecture. Extract and run with:
-```bash
-./penpenbox
-```
-
-### From source
-
-Requires [Go](https://go.dev/dl/) 1.27.3 or newer.
+### Install and run penpenbox using the Go toolchain
 
 ```bash
-git clone https://github.com/nunessdev/penpenbox.git
-cd penpenbox
-go build -o penpenbox ./cmd
-./penpenbox
+go install github.com/nunessdev/penpenbox@latest
+penpenbox
 ```
 
-## Getting a Steam API key
+### Getting a Steam API key
+
+If you follow the instructions on screen you'll eventually reach a point where you'll have to provide a Steam API key.
 
 To get your own API Key:
 - Go to https://steamcommunity.com/dev/apikey and sign in.
@@ -43,7 +37,7 @@ You also need your 64-bit Steam ID, a 17-digit number:
 
 Make sure your profile's **Game details** are set to **Public** (Profile → Edit Profile → Privacy Settings), otherwise no games will be found.
 
-## Key bindings
+## Usage
 
 ### Library
 
@@ -73,10 +67,33 @@ Make sure your profile's **Game details** are set to **Public** (Profile → Edi
 | `enter` | Submit |
 | `esc` | Back |
 
-## Where files are stored
+## Where local files are stored
 
 - Config: `~/.config/penpenbox/config.json`
 - Database: `~/.local/share/penpenbox/penpenbox.db`
+
+## Contributing
+
+### Clone the repo
+
+```bash
+git clone https://github.com/nunessdev/penpenbox.git
+cd penpenbox
+```
+
+### Build the compiled binary
+
+```bash
+go build
+```
+
+### Submit a pull request
+
+If you'd like to contribute please fork the repository and open a pull request to the `main` branch. Thanks for your interest!
+
+## Disclaimer
+
+penpenbox is in no way associated with, or endorsed by Steam.
 
 ## License
 [GPL-3.0](LICENSE)
