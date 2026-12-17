@@ -15,10 +15,12 @@ func main() {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
 	}
+
 	defer db.Close()
 
 	p := tea.NewProgram(tui.New(db))
-	if _, err := p.Run(); err != nil {
+	_, err = p.Run()
+	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
 	}
