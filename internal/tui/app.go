@@ -73,8 +73,8 @@ func New(db *sql.DB) Model {
 	}
 
 	// If a valid config already exists, skip to library
-	cfg, err := config.Load()
-	if err == nil && cfg.HasSteam() {
+	cfg, err := config.LoadConfig()
+	if err == nil && cfg.HasSteamCredentials() {
 		m.screen = screenLibrary
 	}
 
@@ -144,7 +144,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				APIKey:  msg.apiKey,
 				SteamID: msg.steamID,
 			}
-			err := config.Save(cfg)
+			err := config.SaveConfig(cfg)
 			return configSavedMsg{err: err}
 		}
 

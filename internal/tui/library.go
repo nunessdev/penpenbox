@@ -37,7 +37,7 @@ type gameDeletedMsg struct{ err error }
 
 func syncCmd(db *sql.DB) tea.Cmd {
 	return func() tea.Msg {
-		cfg, err := config.Load()
+		cfg, err := config.LoadConfig()
 		if err != nil {
 			return gamesSyncedMsg{err: err}
 		}
